@@ -37,9 +37,10 @@ public class Bill {
     @NonNull
     private String title;
 
-    @Column(nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "vendor_id", nullable = false)
     @NonNull
-    private String vendor;
+    private Vendor vendor;
 
     @Column(nullable = false)
     @NonNull

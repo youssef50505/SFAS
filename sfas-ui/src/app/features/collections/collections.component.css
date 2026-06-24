@@ -4,9 +4,9 @@
 }
 
 /* Optional small metric above table */
-.metrics-summary {
-  margin-bottom: 1.5rem;
-  display: flex;
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
 }
 

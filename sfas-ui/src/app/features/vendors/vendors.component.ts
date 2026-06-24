@@ -9,11 +9,12 @@ import { GsapFadeDirective } from '../../shared/directives/gsap-fade.directive';
 import { TextInputComponent } from '../../shared/components/text-input/text-input.component';
 import { ToastService } from '../../shared/components/toast/toast.service';
 import { ConfirmationService } from '../../shared/components/confirmation-modal/confirmation.service';
+import { EmptyStateComponent } from '../../shared/components/empty-state/empty-state.component';
 
 @Component({
   selector: 'app-vendors',
   standalone: true,
-  imports: [ReactiveFormsModule, PageHeaderComponent, GsapFadeDirective, TextInputComponent],
+  imports: [ReactiveFormsModule, PageHeaderComponent, GsapFadeDirective, TextInputComponent, EmptyStateComponent],
   templateUrl: './vendors.component.html',
   styleUrl: './vendors.component.css'
 })
@@ -36,8 +37,8 @@ export class VendorsComponent implements OnInit {
     name: ['', [Validators.required, Validators.minLength(3)]],
     contactEmail: ['', [Validators.required, Validators.email]],
     phoneNumber: ['', [Validators.required, Validators.pattern(/^[0-9+\-\s()]+$/)]],
-    taxId: ['', [Validators.required]],
-    address: ['', [Validators.required]]
+    taxId: [''],
+    address: ['']
   });
 
   ngOnInit() {

@@ -32,12 +32,10 @@ public class Vendor {
     @NonNull
     private String name;
 
-    @Column(nullable = false)
-    @NonNull
+    @Nullable
     private String contactEmail;
 
-    @Column(nullable = false)
-    @NonNull
+    @Nullable
     private String phoneNumber;
 
     @Nullable
@@ -45,6 +43,9 @@ public class Vendor {
 
     @Nullable
     private String address;
+
+    @Column(columnDefinition = "boolean default true not null")
+    private boolean isActive = true;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "created_by_id", nullable = false)

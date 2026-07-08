@@ -18,4 +18,8 @@ export class ReportService {
   createReport(report: Partial<Report>): Observable<Report> {
     return this.http.post<Report>(this.baseUrl, report);
   }
+
+  hideReport(id: string): Observable<void> {
+    return this.http.put<void>(`${this.baseUrl}/${id}/hide`, {});
+  }
 }

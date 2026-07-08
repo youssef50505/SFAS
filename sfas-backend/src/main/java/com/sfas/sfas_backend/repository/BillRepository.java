@@ -12,10 +12,10 @@ import java.util.UUID;
 @Repository
 public interface BillRepository extends JpaRepository<Bill, UUID> {
 
-    @EntityGraph(attributePaths = {"createdBy", "vendor", "reviewedBy"})
+    @EntityGraph(attributePaths = { "createdBy", "vendor", "item", "reviewedBy" })
     List<Bill> findAll();
 
-    @EntityGraph(attributePaths = {"createdBy", "vendor", "reviewedBy"})
+    @EntityGraph(attributePaths = { "createdBy", "vendor", "item", "reviewedBy" })
     Optional<Bill> findById(UUID id);
 
     @org.springframework.data.jpa.repository.Query("SELECT COALESCE(SUM(b.amount), 0) FROM Bill b WHERE b.createdAt >= :startDate AND b.createdAt < :endDate")

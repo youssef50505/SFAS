@@ -37,6 +37,15 @@ export class AuthStore {
     this.userSignal.set(user);
   }
 
+  public updateUser(partialUser: Partial<User>) {
+    const current = this.userSignal();
+    if (current) {
+      const updatedUser = { ...current, ...partialUser };
+      localStorage.setItem('user_data', JSON.stringify(updatedUser));
+      this.userSignal.set(updatedUser);
+    }
+  }
+
   public clearAuth() {
     localStorage.removeItem('jwt_token');
     localStorage.removeItem('user_data');

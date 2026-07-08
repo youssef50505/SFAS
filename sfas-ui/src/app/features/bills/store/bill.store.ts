@@ -1,8 +1,10 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { BillService } from '../../../core/services/bill.service';
 import { VendorService } from '../../../core/services/vendor.service';
+import { ItemService } from '../../../core/services/item.service';
 import { Bill } from '../../../core/models/bill.model';
 import { Vendor } from '../../../core/models/vendor.model';
+import { Item } from '../../../core/models/item.model';
 import { ToastService } from '../../../shared/components/toast/toast.service';
 import { DocumentStatus } from '../../../core/models/status.enum';
 import { tap, catchError, EMPTY } from 'rxjs';
@@ -13,10 +15,12 @@ import { tap, catchError, EMPTY } from 'rxjs';
 export class BillStore {
   private billService = inject(BillService);
   private vendorService = inject(VendorService);
+  private itemService = inject(ItemService);
   private toast = inject(ToastService);
 
   bills = signal<Bill[]>([]);
   vendors = signal<Vendor[]>([]);
+  items = signal<Item[]>([]);
   isLoading = signal(true);
   isSubmitting = signal(false);
 
@@ -42,6 +46,16 @@ export class BillStore {
       tap({
         next: (data) => this.vendors.set(data),
         error: () => this.toast.error('Failed to load vendors')
+      }),
+      catchError(() => EMPTY)
+    );
+  }
+
+  loadItems() {
+    return this.itemService.getAllItems().pipe(
+      tap({
+        next: (data) => this.items.set(data),
+        error: () => this.toast.error('Failed to load items')
       }),
       catchError(() => EMPTY)
     );

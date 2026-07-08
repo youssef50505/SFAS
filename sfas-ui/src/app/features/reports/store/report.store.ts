@@ -48,4 +48,19 @@ export class ReportStore {
       catchError(() => EMPTY)
     );
   }
+
+  hideReport(id: string) {
+    return this.reportService.hideReport(id).pipe(
+      tap({
+        next: () => {
+          this.reports.update(reports => reports.filter(r => r.id !== id));
+          this.toast.success('Report hidden successfully');
+        },
+        error: () => {
+          this.toast.error('Failed to hide report');
+        }
+      }),
+      catchError(() => EMPTY)
+    );
+  }
 }

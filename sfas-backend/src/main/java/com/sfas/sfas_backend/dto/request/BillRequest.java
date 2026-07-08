@@ -14,6 +14,9 @@ public record BillRequest(
         @NotNull(message = "Vendor ID is required")
         java.util.UUID vendorId,
 
+        @NotNull(message = "Item ID is required")
+        java.util.UUID itemId,
+
         @NotNull(message = "Amount is required")
         @DecimalMin(value = "0.0", inclusive = false, message = "Amount must be greater than zero")
         BigDecimal amount,
@@ -22,5 +25,6 @@ public record BillRequest(
         LocalDateTime date,
 
         String imagePath,
+        String imageBase64,
         String description
 ) {}

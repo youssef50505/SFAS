@@ -40,6 +40,7 @@ public class VendorServiceImpl implements VendorService {
     @Transactional(readOnly = true)
     public List<VendorResponse> getAllVendors() {
         return vendorRepository.findAll().stream()
+                .filter(Vendor::isActive)
                 .map(vendorMapper::toResponse)
                 .toList();
     }
@@ -66,9 +67,9 @@ public class VendorServiceImpl implements VendorService {
     @Override
     @Transactional
     public void deleteVendor(UUID id) {
-        if (!vendorRepository.existsById(id)) {
-            throw new ResourceNotFoundException("Vendor not found with id: " + id);
-        }
-        vendorRepository.deleteById(id);
+        Vendor vendor = vendorRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Vendor not found with id: " + id));
+        vendor.setActive(false);
+        vendorRepository.save(vendor);
     }
 }

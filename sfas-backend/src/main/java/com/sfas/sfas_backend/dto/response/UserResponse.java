@@ -8,5 +8,6 @@ public record UserResponse(
         UUID id,
         String name,
         String email,
-        Role role
+        Role role,
+        String avatar
 ) {}

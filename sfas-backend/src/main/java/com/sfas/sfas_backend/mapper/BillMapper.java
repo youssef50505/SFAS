@@ -15,6 +15,7 @@ public interface BillMapper {
     @Mapping(target = "reviewedBy", ignore = true)
     @Mapping(target = "reviewComments", ignore = true)
     @Mapping(target = "vendor", ignore = true)
+    @Mapping(target = "item", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
     Bill toEntity(BillRequest request);

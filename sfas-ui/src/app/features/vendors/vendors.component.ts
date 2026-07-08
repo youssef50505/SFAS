@@ -35,8 +35,8 @@ export class VendorsComponent implements OnInit {
 
   vendorForm = this.fb.group({
     name: ['', [Validators.required, Validators.minLength(3)]],
-    contactEmail: ['', [Validators.required, Validators.email]],
-    phoneNumber: ['', [Validators.required, Validators.pattern(/^[0-9+\-\s()]+$/)]],
+    contactEmail: [''],
+    phoneNumber: [''],
     taxId: [''],
     address: ['']
   });
@@ -144,7 +144,8 @@ export class VendorsComponent implements OnInit {
             this.loadVendors();
           },
           error: (err) => {
-            this.toast.error('Failed to delete vendor');
+            const msg = err?.error?.detail || 'Failed to delete vendor';
+            this.toast.error(msg);
           }
         });
     }

@@ -8,4 +8,5 @@ import java.util.List;
 public interface ReportService {
     ReportResponse createReport(ReportRequest request, String userEmail);
     List<ReportResponse> getAllReports();
+    void hideReport(java.util.UUID id);
 }

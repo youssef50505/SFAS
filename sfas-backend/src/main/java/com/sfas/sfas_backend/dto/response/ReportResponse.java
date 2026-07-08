@@ -12,6 +12,8 @@ public record ReportResponse(
         String description,
         ReportType typeOfReport,
         UserResponse createdBy,
+        String recipientEmail,
+        UUID parentReportId,
         LocalDateTime createdAt,
         LocalDateTime updatedAt
 ) {}

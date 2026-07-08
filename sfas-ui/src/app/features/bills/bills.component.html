@@ -2,21 +2,21 @@
   <div class="page-header-wrapper" gsapFade [delay]="0" [yOffset]="20">
     <app-page-header title="Bills Management" subtitle="Manage and review financial bills">
       @if (authStore.isAdmin()) {
-        <button class="btn-primary" (click)="openAddModal()">
-          <i class="ri-add-line"></i> Add New Bill
-        </button>
+      <button class="btn-primary" (click)="openAddModal()">
+        <i class="ri-add-line"></i> Add New Bill
+      </button>
       }
     </app-page-header>
   </div>
 
   <div class="table-container surface" gsapFade [delay]="0.2">
     @if (store.isLoading()) {
-      <div class="loading-state">
-        <div class="spinner"></div>
-        <p>Loading bills...</p>
-      </div>
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading bills...</p>
+    </div>
     } @else {
-      <table class="data-table">
+    <table class="data-table">
       <thead>
         <tr>
           <th>Bill Details</th>
@@ -29,152 +29,206 @@
       </thead>
       <tbody>
         @for (bill of store.bills(); track bill.id) {
-          <tr>
-            <td>
-              <div class="bill-info">
-                <span class="bill-title">{{ bill.title }}</span>
-                @if (bill.description) { <span class="bill-desc">{{ bill.description }}</span> }
-              </div>
-            </td>
-            <td>
-              <div class="vendor-badge">
-                <i class="ri-building-4-line"></i>
-                {{ bill.vendor.name }}
-              </div>
-            </td>
-            <td>{{ bill.date | date:'mediumDate' }}</td>
-            <td>
-              <div class="amount-group">
-                <span class="amount-total">{{ bill.amount | currency }}</span>
-              </div>
-            </td>
-            <td>
-              <span class="status-badge" [ngClass]="bill.status.toLowerCase()">
-                {{ bill.status }}
-              </span>
-            </td>
-            <td>
-              <div class="action-buttons">
-                <button class="btn-secondary" (click)="openReviewModal(bill)" title="Review">
-                  <i class="ri-eye-line"></i> {{ bill.status === 'PENDING' && authStore.isFinanceOfficer() ? 'Review' : 'View' }}
-                </button>
-              </div>
-            </td>
-          </tr>
+        <tr>
+          <td>
+            <div class="bill-info">
+              <span class="bill-title">{{ bill.title }}</span>
+              @if (bill.description) { <span class="bill-desc">{{ bill.description }}</span> }
+            </div>
+          </td>
+          <td>
+            <div class="vendor-badge">
+              <i class="ri-building-4-line"></i>
+              {{ bill.vendor.name }}
+            </div>
+          </td>
+          <td>{{ bill.date | date:'mediumDate' }}</td>
+          <td>
+            <div class="amount-group">
+              <span class="amount-total">{{ bill.amount | currency }}</span>
+            </div>
+          </td>
+          <td>
+            <span class="status-badge" [ngClass]="bill.status.toLowerCase()">
+              {{ bill.status }}
+            </span>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <button class="btn-secondary" (click)="openReviewModal(bill)" title="Review">
+                <i class="ri-eye-line"></i> {{ bill.status === 'PENDING' && authStore.isFinanceOfficer() ? 'Review' :
+                'View' }}
+              </button>
+            </div>
+          </td>
+        </tr>
         } @empty {
-          <tr>
-            <td colspan="6" style="padding:0">
-              <app-empty-state title="No Bills Found" description="There are currently no bills in the system." icon="ri-receipt-line"></app-empty-state>
-            </td>
-          </tr>
+        <tr>
+          <td colspan="6" style="padding:0">
+            <app-empty-state title="No Bills Found" description="There are currently no bills in the system."
+              icon="ri-receipt-line"></app-empty-state>
+          </td>
+        </tr>
         }
       </tbody>
-      </table>
+    </table>
     }
   </div>
 </div>
 
 <!-- Add Modal -->
 @if (showAddModal()) {
-  <div class="modal-backdrop" gsapFade [duration]="0.3" [yOffset]="0">
-    <div class="modal-content surface" gsapFade [delay]="0.1" [yOffset]="-30">
-      <div class="modal-header">
-        <h2>Submit New Bill</h2>
-        <button class="btn-icon" (click)="closeAddModal()"><i class="ri-close-line"></i></button>
-      </div>
-      
-      <form [formGroup]="billForm" (ngSubmit)="submitBill()">
-        <div class="form-grid">
-          
-          <div class="form-group full-width">
-            <label class="form-label">Title <span class="required">*</span></label>
-            <input type="text" class="form-control" [class.is-invalid]="f.title.invalid && f.title.touched" formControlName="title" placeholder="e.g. Q3 Office Supplies">
-            @if (f.title.invalid && f.title.touched) {
-              <div class="form-error">
-                @if (f.title.errors?.['required']) { <span>Title is required.</span> }
-                @if (f.title.errors?.['minlength']) { <span>Minimum 3 characters needed.</span> }
-              </div>
-            }
-          </div>
+<div class="modal-backdrop" gsapFade [duration]="0.3" [yOffset]="0">
+  <div class="modal-content surface" gsapFade [delay]="0.1" [yOffset]="-30">
+    <div class="modal-header">
+      <h2>Submit New Bill</h2>
+      <button class="btn-icon" (click)="closeAddModal()"><i class="ri-close-line"></i></button>
+    </div>
 
-          <div class="form-group full-width">
-            <label class="form-label">Vendor <span class="required">*</span></label>
-            <select class="form-control" [class.is-invalid]="f.vendorId.invalid && f.vendorId.touched" formControlName="vendorId">
-              <option value="" disabled selected>Select a vendor</option>
-              @for (vendor of store.vendors(); track vendor.id) {
-                <option [value]="vendor.id">{{ vendor.name }}</option>
+    <form [formGroup]="billForm" (ngSubmit)="submitBill()">
+      <div class="form-grid">
+
+        <div class="form-group full-width">
+          <label class="form-label">Title <span class="required">*</span></label>
+          <input type="text" class="form-control" [class.is-invalid]="f.title.invalid && f.title.touched"
+            formControlName="title" placeholder="e.g. Q3 Office Supplies">
+          @if (f.title.invalid && f.title.touched) {
+          <div class="form-error">
+            @if (f.title.errors?.['required']) { <span>Title is required.</span> }
+            @if (f.title.errors?.['minlength']) { <span>Minimum 3 characters needed.</span> }
+          </div>
+          }
+        </div>
+
+        <div class="form-group full-width">
+          <label class="form-label">Vendor <span class="required">*</span></label>
+          <select class="form-control" [class.is-invalid]="f.vendorId.invalid && f.vendorId.touched"
+            formControlName="vendorId">
+            <option value="" disabled selected>Select a vendor</option>
+            @for (vendor of store.vendors(); track vendor.id) {
+            <option [value]="vendor.id">{{ vendor.name }}</option>
+            }
+          </select>
+          @if (f.vendorId.invalid && f.vendorId.touched) {
+          <div class="form-error">
+            @if (f.vendorId.errors?.['required']) { <span>Please select a vendor.</span> }
+          </div>
+          }
+        </div>
+
+        <div class="form-group full-width">
+          <label class="form-label">Items <span class="required">*</span></label>
+          <div class="item-multi-select">
+            <select class="form-control" [class.is-invalid]="itemSelectionError()"
+              (change)="selectedItemId = $any($event.target).value">
+              <option value="" disabled selected>Select an item</option>
+              @for (item of store.items(); track item.id) {
+              <option [value]="item.id">{{ item.name }}</option>
               }
             </select>
-            @if (f.vendorId.invalid && f.vendorId.touched) {
-              <div class="form-error">
-                @if (f.vendorId.errors?.['required']) { <span>Please select a vendor.</span> }
-              </div>
+            <button type="button" class="btn-secondary add-item-btn" (click)="addItemToSelection()">Add</button>
+          </div>
+          @if (itemSelectionError()) {
+          <div class="form-error">
+            <span>Please select at least one item.</span>
+          </div>
+          }
+          @if (selectedItems().length > 0) {
+          <div class="selected-item-tags">
+            @for (selectedItem of selectedItems(); track selectedItem.id) {
+            <span class="tag-chip">
+              {{ selectedItem.name }}
+              <button type="button" aria-label="Remove selected item" (click)="removeSelectedItem(selectedItem.id)">×</button>
+            </span>
             }
           </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Amount (EGP) <span class="required">*</span></label>
+          <input type="number" class="form-control" [class.is-invalid]="f.amount.invalid && f.amount.touched"
+            formControlName="amount" placeholder="0.00" step="0.01">
+          @if (f.amount.invalid && f.amount.touched) {
+          <div class="form-error">
+            @if (f.amount.errors?.['required']) { <span>Amount is required.</span> }
+            @if (f.amount.errors?.['min']) { <span>Amount must be greater than 0.</span> }
+          </div>
+          }
+        </div>
+
+
+
+        <div class="form-group full-width">
+          <label class="form-label">Date <span class="required">*</span></label>
+          <input type="datetime-local" class="form-control" [class.is-invalid]="f.date.invalid && f.date.touched"
+            formControlName="date">
+          @if (f.date.invalid && f.date.touched) {
+          <div class="form-error">
+            @if (f.date.errors?.['required']) { <span>Date is required.</span> }
+          </div>
+          }
+        </div>
+
+        <div class="form-group full-width">
+          <label class="form-label">Description (Optional)</label>
+          <textarea class="form-control" formControlName="description" rows="2"
+            placeholder="Brief details about the bill..."></textarea>
+        </div>
+
+        <div class="form-group full-width">
+          <label class="form-label">Upload Bill Pictures</label>
           
-          <div class="form-group">
-            <label class="form-label">Amount (EGP) <span class="required">*</span></label>
-            <input type="number" class="form-control" [class.is-invalid]="f.amount.invalid && f.amount.touched" formControlName="amount" placeholder="0.00" step="0.01">
-            @if (f.amount.invalid && f.amount.touched) {
-              <div class="form-error">
-                @if (f.amount.errors?.['required']) { <span>Amount is required.</span> }
-                @if (f.amount.errors?.['min']) { <span>Amount must be greater than 0.</span> }
+          <div class="drop-area" 
+               [class.drag-over]="isDragOver" 
+               (dragover)="onDragOver($event)" 
+               (dragleave)="onDragLeave($event)" 
+               (drop)="onDrop($event)"
+               (click)="fileInput.click()">
+            <div class="icon">📁</div>
+            <h3>Drag & Drop files here</h3>
+            <p class="hint">or <button type="button" class="browse">browse</button> from your computer</p>
+            <input #fileInput type="file" accept="image/*" multiple class="visually-hidden" (change)="onFilesSelected($event)">
+          </div>
+
+          @if (images.length > 0) {
+            <div class="gallery">
+              <div class="grid">
+                @for (img of images; track img.url; let i = $index) {
+                  <div class="grid-item">
+                    <img [src]="img.url" [alt]="img.name">
+                    <div class="overlay">
+                      <span class="filename" [title]="img.name">{{ img.name }}</span>
+                      <button type="button" class="remove" (click)="removeImage(i); $event.stopPropagation()"><i class="ri-delete-bin-line"></i></button>
+                    </div>
+                  </div>
+                }
               </div>
-            }
-          </div>
-
-
-
-          <div class="form-group full-width">
-            <label class="form-label">Date <span class="required">*</span></label>
-            <input type="datetime-local" class="form-control" [class.is-invalid]="f.date.invalid && f.date.touched" formControlName="date">
-            @if (f.date.invalid && f.date.touched) {
-              <div class="form-error">
-                @if (f.date.errors?.['required']) { <span>Date is required.</span> }
-              </div>
-            }
-          </div>
-
-          <div class="form-group full-width">
-            <label class="form-label">Description (Optional)</label>
-            <textarea class="form-control" formControlName="description" rows="2" placeholder="Brief details about the bill..."></textarea>
-          </div>
-
-          <div class="form-group full-width">
-            <label class="form-label">Receipt Image / Document</label>
-            <div class="file-upload-wrapper">
-              <input type="file" id="receipt" class="file-input" (change)="onFileSelected($event)" accept="image/*,.pdf">
-              <label for="receipt" class="file-upload-label">
-                <i class="ri-upload-cloud-2-line"></i>
-                <span>Choose file</span>
-              </label>
-              @if (f.imagePath.value) { <span class="file-name">{{ f.imagePath.value }}</span> }
             </div>
-          </div>
-          
+          }
         </div>
-        
-        <div class="modal-actions">
-          <button type="button" class="btn-secondary" (click)="closeAddModal()" [disabled]="store.isSubmitting()">Cancel</button>
-          <button type="submit" class="btn-primary" [disabled]="billForm.invalid || store.isSubmitting()">
-            @if (store.isSubmitting()) {
-              Saving...
-            } @else {
-              Submit Bill
-            }
-          </button>
-        </div>
-      </form>
-    </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" (click)="closeAddModal()"
+          [disabled]="store.isSubmitting()">Cancel</button>
+        <button type="submit" class="btn-primary" [disabled]="billForm.invalid || store.isSubmitting()">
+          @if (store.isSubmitting()) {
+          Saving...
+          } @else {
+          Submit Bill
+          }
+        </button>
+      </div>
+    </form>
   </div>
+</div>
 }
 
 @if (selectedBillForReview()) {
-  <app-review-modal
-    [config]="getReviewConfig()!"
-    (close)="closeReviewModal()"
-    (approve)="handleReviewAction($event, DocumentStatus.APPROVED)"
-    (pending)="handleReviewAction($event, DocumentStatus.PENDING)"
-    (reject)="handleReviewAction($event, DocumentStatus.REJECTED)">
-  </app-review-modal>
+<app-review-modal [config]="getReviewConfig()!" (close)="closeReviewModal()"
+  (approve)="handleReviewAction($event, DocumentStatus.APPROVED)"
+  (pending)="handleReviewAction($event, DocumentStatus.PENDING)"
+  (reject)="handleReviewAction($event, DocumentStatus.REJECTED)">
+</app-review-modal>
 }

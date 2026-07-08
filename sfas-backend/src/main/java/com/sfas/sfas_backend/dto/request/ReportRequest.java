@@ -16,5 +16,10 @@ public record ReportRequest(
         String description,
 
         @NotNull(message = "Type of report is required")
-        ReportType typeOfReport
+        ReportType typeOfReport,
+
+        @jakarta.validation.constraints.Email(message = "Invalid email format")
+        String recipientEmail,
+
+        java.util.UUID parentReportId
 ) {}

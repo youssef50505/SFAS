@@ -16,8 +16,8 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "bills", indexes = {
-    @Index(name = "idx_bill_status", columnList = "status"),
-    @Index(name = "idx_bill_created_by", columnList = "created_by_id")
+        @Index(name = "idx_bill_status", columnList = "status"),
+        @Index(name = "idx_bill_created_by", columnList = "created_by_id")
 })
 @EntityListeners(AuditingEntityListener.class)
 @Getter
@@ -41,6 +41,10 @@ public class Bill {
     @JoinColumn(name = "vendor_id", nullable = false)
     private Vendor vendor;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "item_id", nullable = false)
+    private Item item;
+
     @Column(nullable = false)
     @NonNull
     private BigDecimal amount;
@@ -52,6 +56,10 @@ public class Bill {
     @Column(name = "image_path")
     @Nullable
     private String imagePath;
+
+    @Column(name = "image_base64", columnDefinition = "TEXT")
+    @Nullable
+    private String imageBase64;
 
     @Column(columnDefinition = "TEXT")
     @Nullable
@@ -83,6 +91,3 @@ public class Bill {
     @Nullable
     private LocalDateTime updatedAt;
 }
-
-
-

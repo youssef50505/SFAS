@@ -11,6 +11,7 @@ import org.mapstruct.ReportingPolicy;
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE, uses = {UserMapper.class})
 public interface VendorMapper {
 
+    @Mapping(target = "isActive", constant = "true")
     Vendor toEntity(VendorRequest request);
 
     VendorResponse toResponse(Vendor entity);

@@ -5,6 +5,7 @@ export interface User {
   name: string;
   email: string;
   role: Role;
+  avatar?: string;
 }
 
 export interface AuthResponse {
@@ -13,4 +14,5 @@ export interface AuthResponse {
   name: string;
   email: string;
   role: Role;
+  avatar?: string;
 }

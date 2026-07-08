@@ -18,3 +18,16 @@ The School Finance Administration System is a comprehensive, full-stack applicat
 - `sfas-backend/`: The Spring Boot backend.
 - `sfas-ui/`: The Angular frontend application.
 - `docs/`: Database schema, ERD, API definitions, and project memories.
+
+## Database Seeding & Test Credentials
+A Node.js seed script is available in the `seed/` directory to generate dummy data. If you have run `node seed.js`, the following test accounts will be available in the system:
+
+### 1. Admin (School Supervisor)
+- **Email**: `admin@school.com`
+- **Password**: `password123`
+- **Role**: `ADMIN`
+
+### 2. Finance Officer (Company Side)
+- **Email**: `finance@company.com`
+- **Password**: `password123`
+- **Role**: `FINANCE_OFFICER`

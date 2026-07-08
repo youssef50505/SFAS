@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, input } from '@angular/core';
+import { Component, EventEmitter, Output, input, signal } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators, FormGroup } from '@angular/forms';
 import { CurrencyPipe, DatePipe, NgClass, UpperCasePipe } from '@angular/common';
 import { GsapFadeDirective } from '../../directives/gsap-fade.directive';
@@ -12,6 +12,7 @@ export interface ReviewModalConfig {
   details: { label: string, value: string }[];
   description: string;
   documentName?: string | null;
+  images?: string[];
   status: string;
   comments?: string;
   isReadOnly: boolean;
@@ -33,6 +34,7 @@ export class ReviewModalComponent {
   @Output() pending = new EventEmitter<string>();
 
   reviewForm: FormGroup;
+  showRejectError = signal(false);
 
   constructor(private fb: FormBuilder) {
     this.reviewForm = this.fb.group({
@@ -51,8 +53,13 @@ export class ReviewModalComponent {
   }
 
   onReject() {
+    const comments = this.reviewForm.value.comments?.trim();
+    if (!comments) {
+      this.showRejectError.set(true);
+      return;
+    }
     if (this.reviewForm.valid) {
-      this.reject.emit(this.reviewForm.value.comments);
+      this.reject.emit(comments);
     }
   }
 

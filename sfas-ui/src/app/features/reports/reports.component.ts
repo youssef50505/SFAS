@@ -22,17 +22,34 @@ export class ReportsComponent implements OnInit {
   authStore = inject(AuthStore);
 
   showAddModal = signal(false);
+  showViewModal = signal(false);
+  selectedReport = signal<Report | null>(null);
   private destroyRef = inject(DestroyRef);
 
   reportForm = this.fb.group({
     title: ['', [Validators.required, Validators.minLength(3)]],
     description: ['', [Validators.required, Validators.minLength(10)]],
     date: [new Date().toISOString().slice(0, 16), [Validators.required]],
-    typeOfReport: [ReportType.IN_APP as string, [Validators.required]]
+    typeOfReport: [ReportType.IN_APP as string, [Validators.required]],
+    recipientEmail: ['', [Validators.email]],
+    parentReportId: ['']
   });
 
   ngOnInit() {
     this.store.loadReports().pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
+    
+    this.reportForm.get('typeOfReport')?.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(type => {
+        const emailControl = this.reportForm.get('recipientEmail');
+        if (type === 'EMAIL') {
+          emailControl?.setValidators([Validators.required, Validators.email]);
+        } else {
+          emailControl?.setValidators([Validators.email]);
+          emailControl?.setValue('');
+        }
+        emailControl?.updateValueAndValidity();
+      });
   }
 
   openAddModal() {
@@ -45,6 +62,30 @@ export class ReportsComponent implements OnInit {
 
   closeAddModal() {
     this.showAddModal.set(false);
+  }
+
+  viewReport(report: Report) {
+    this.selectedReport.set(report);
+    this.showViewModal.set(true);
+  }
+
+  closeViewModal() {
+    this.showViewModal.set(false);
+    this.selectedReport.set(null);
+  }
+
+  hideReport(id: string) {
+    this.store.hideReport(id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
+  }
+
+  replyReport(report: Report) {
+    this.reportForm.reset({
+      title: `Re: ${report.title}`,
+      date: new Date().toISOString().slice(0, 16),
+      typeOfReport: ReportType.IN_APP as string,
+      parentReportId: report.id
+    });
+    this.showAddModal.set(true);
   }
 
   submitReport() {

@@ -4,13 +4,38 @@
   </div>
 
   <div class="header-right">
-    <!-- User Profile -->
-    <div class="user-profile">
-      <div class="avatar">{{ authStore.currentUser()?.name?.charAt(0) || 'U' }}</div>
-      <div class="user-info">
-        <span class="user-name">{{ authStore.currentUser()?.name || 'User' }}</span>
-        <span class="user-role">{{ authStore.isFinanceOfficer() ? 'Finance Officer' : authStore.currentUser()?.role || 'Role' }}</span>
+    <!-- User Profile Dropdown -->
+    <div class="user-profile-wrapper">
+      <!-- Hidden file input OUTSIDE @if so it always exists in DOM -->
+      <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" style="display:none" />
+
+      <div class="user-profile" (click)="toggleDropdown()">
+        <div class="avatar">
+          @if (authStore.currentUser()?.avatar) {
+            <img [src]="authStore.currentUser()?.avatar" alt="Avatar" class="avatar-img" />
+          } @else {
+            {{ authStore.currentUser()?.name?.charAt(0) || 'U' }}
+          }
+        </div>
+        <div class="user-info">
+          <span class="user-name">{{ authStore.currentUser()?.name || 'User' }}</span>
+          <span class="user-role">{{ authStore.isFinanceOfficer() ? 'Finance Officer' : authStore.currentUser()?.role || 'Role' }}</span>
+        </div>
       </div>
+      
+      @if (isDropdownOpen()) {
+        <div class="profile-dropdown">
+          <div class="dropdown-header">
+            <h4>Profile Options</h4>
+          </div>
+          <button class="dropdown-item" (click)="openEditNameModal()">
+            <i class="ri-edit-line"></i> Edit Name
+          </button>
+          <button class="dropdown-item" (click)="triggerAvatarUpload()">
+            <i class="ri-image-line"></i> Change Avatar
+          </button>
+        </div>
+      }
     </div>
 
     <!-- Theme Toggle -->
@@ -37,3 +62,27 @@
     </div>
   </div>
 </div>
+
+<!-- Edit Name Modal -->
+@if (isEditNameModalOpen()) {
+  <div class="modal-backdrop">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Profile Name</h3>
+        <button class="close-btn" (click)="closeEditNameModal()">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="profileName">Name</label>
+          <input type="text" id="profileName" [(ngModel)]="newName" class="form-control" placeholder="Enter your name" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeEditNameModal()">Cancel</button>
+        <button class="btn btn-primary" (click)="saveName()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+}

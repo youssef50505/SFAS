@@ -31,9 +31,7 @@
   letter-spacing: 0.05em;
 }
 
-.data-table tr:hover {
-  background-color: var(--bg-primary);
-}
+
 
 .report-title-cell {
   display: flex;
@@ -241,3 +239,40 @@ textarea.form-control {
   padding-top: 1.5rem;
   border-top: 1px solid var(--border-subtle);
 }
+
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.text-primary {
+  color: var(--accent-primary) !important;
+}
+
+.text-success {
+  color: var(--accent-success) !important;
+}
+
+.text-danger {
+  color: var(--accent-danger) !important;
+}
+
+.view-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.detail-group label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.detail-group p {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+

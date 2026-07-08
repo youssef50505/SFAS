@@ -20,9 +20,21 @@ export class AuthService {
           id: response.userId,
           name: response.name,
           email: response.email,
-          role: response.role
+          role: response.role,
+          avatar: response.avatar
         };
         this.authStore.setAuth(response.token, user);
+      })
+    );
+  }
+
+  updateProfile(data: { name: string; avatar?: string }): Observable<any> {
+    return this.http.put(`${environment.apiUrl}/api/v1/users/profile`, data).pipe(
+      tap((response: any) => {
+        this.authStore.updateUser({
+          name: response.name,
+          avatar: response.avatar
+        });
       })
     );
   }

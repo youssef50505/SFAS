@@ -50,8 +50,16 @@ public class Report {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "created_by_id", nullable = false)
-    @NonNull
     private User createdBy;
+
+    @Nullable
+    private String recipientEmail;
+
+    @Column(columnDefinition = "boolean default false not null")
+    private boolean isHidden = false;
+
+    @Nullable
+    private UUID parentReportId;
 
     @CreatedDate
     @Column(updatable = false)

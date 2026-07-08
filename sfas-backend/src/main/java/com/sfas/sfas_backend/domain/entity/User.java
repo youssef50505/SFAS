@@ -48,6 +48,10 @@ public class User {
     @NonNull
     private Role role;
 
+    @Column(columnDefinition = "TEXT")
+    @Nullable
+    private String avatar;
+
     @CreatedDate
     @Column(updatable = false)
     @Nullable

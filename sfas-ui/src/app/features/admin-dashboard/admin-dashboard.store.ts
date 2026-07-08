@@ -17,6 +17,7 @@ export class AdminDashboardStore {
   totalCollections = signal(0);
   pendingBillsCount = signal(0);
   activeFundsCount = signal(0);
+  approvedFundsCount = signal(0);
   isLoading = signal(true);
   error = signal<string | null>(null);
 
@@ -41,6 +42,9 @@ export class AdminDashboardStore {
 
           const activeFunds = funds.filter(f => f.status === DocumentStatus.PENDING).length;
           this.activeFundsCount.set(activeFunds);
+
+          const approvedFunds = funds.filter(f => f.status === DocumentStatus.APPROVED).length;
+          this.approvedFundsCount.set(approvedFunds);
 
           const currentMonth = new Date().getMonth();
           const billData = [0, 0, 0, 0, 0, 0];

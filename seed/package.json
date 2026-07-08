@@ -1,0 +1,16 @@
+{
+  "name": "sfas-seed",
+  "version": "1.0.0",
+  "description": "Seed script for SFAS database",
+  "main": "seed.js",
+  "scripts": {
+    "start": "node seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "pg": "^8.11.3",
+    "uuid": "^9.0.1",
+    "faker": "^6.6.6",
+    "@faker-js/faker": "^8.4.1"
+  }
+}

@@ -23,7 +23,7 @@ public class ReportController {
     private final ReportService reportService;
 
     @PostMapping
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'FINANCE_OFFICER')")
     public ResponseEntity<ReportResponse> createReport(@Valid @RequestBody ReportRequest request,
                                                        @AuthenticationPrincipal UserDetails userDetails) {
         ReportResponse createdReport = reportService.createReport(request, userDetails.getUsername());
@@ -36,5 +36,12 @@ public class ReportController {
     @PreAuthorize("hasAnyRole('ADMIN', 'FINANCE_OFFICER')")
     public ResponseEntity<List<ReportResponse>> getAllReports() {
         return ResponseEntity.ok(reportService.getAllReports());
+    }
+
+    @PutMapping("/{id}/hide")
+    @PreAuthorize("hasAnyRole('ADMIN', 'FINANCE_OFFICER')")
+    public ResponseEntity<Void> hideReport(@PathVariable java.util.UUID id) {
+        reportService.hideReport(id);
+        return ResponseEntity.noContent().build();
     }
 }

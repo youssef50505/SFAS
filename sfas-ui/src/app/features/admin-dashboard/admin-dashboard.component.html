@@ -9,7 +9,7 @@
       <p>Loading financial data...</p>
     </div>
   } @else {
-    <div class="metrics-grid" gsapFade [delay]="0.2">
+    <div class="metrics-row" gsapFade [delay]="0.2">
       <app-metric-card
         label="Total Collections"
         [value]="(store.totalCollections() | currency:'EGP ') || '0'"
@@ -23,11 +23,20 @@
         [iconColor]="store.pendingBillsCount() > 5 ? 'var(--accent-danger)' : 'var(--accent-warning)'"
         [valueClass]="store.pendingBillsCount() > 5 ? 'text-danger' : ''">
       </app-metric-card>
+    </div>
+
+    <div class="metrics-row" gsapFade [delay]="0.3">
       <app-metric-card
         label="Funds Requires Approval"
         [value]="store.activeFundsCount().toString()"
         iconClass="ri-bank-card-line"
         iconColor="var(--accent-info)">
+      </app-metric-card>
+      <app-metric-card
+        label="Approved Funds"
+        [value]="store.approvedFundsCount().toString()"
+        iconClass="ri-checkbox-circle-line"
+        iconColor="var(--accent-success)">
       </app-metric-card>
     </div>
   

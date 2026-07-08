@@ -30,9 +30,6 @@
   letter-spacing: 0.05em;
 }
 
-.data-table tr:hover {
-  background-color: var(--bg-primary);
-}
 
 .fund-info {
   display: flex;

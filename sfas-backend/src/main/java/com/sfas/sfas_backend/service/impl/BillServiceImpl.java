@@ -8,9 +8,11 @@ import com.sfas.sfas_backend.dto.request.BillStatusUpdateRequest;
 import com.sfas.sfas_backend.dto.response.BillResponse;
 import com.sfas.sfas_backend.event.NotificationEvent;
 import com.sfas.sfas_backend.domain.entity.Vendor;
+import com.sfas.sfas_backend.domain.entity.Item;
 import com.sfas.sfas_backend.exception.ResourceNotFoundException;
 import com.sfas.sfas_backend.mapper.BillMapper;
 import com.sfas.sfas_backend.repository.BillRepository;
+import com.sfas.sfas_backend.repository.ItemRepository;
 import com.sfas.sfas_backend.repository.UserRepository;
 import com.sfas.sfas_backend.repository.VendorRepository;
 import com.sfas.sfas_backend.service.BillService;
@@ -29,6 +31,7 @@ public class BillServiceImpl implements BillService {
     private final BillRepository billRepository;
     private final UserRepository userRepository;
     private final VendorRepository vendorRepository;
+    private final ItemRepository itemRepository;
     private final BillMapper billMapper;
     private final ApplicationEventPublisher eventPublisher;
 
@@ -40,15 +43,21 @@ public class BillServiceImpl implements BillService {
 
         Vendor vendor = vendorRepository.findById(request.vendorId())
                 .orElseThrow(() -> new ResourceNotFoundException("Vendor not found with id: " + request.vendorId()));
+        
+        Item item = itemRepository.findById(request.itemId())
+                .orElseThrow(() -> new ResourceNotFoundException("Item not found with id: " + request.itemId()));
 
         Bill bill = billMapper.toEntity(request);
         bill.setStatus(BillStatus.PENDING);
         bill.setCreatedBy(user);
         bill.setVendor(vendor);
+        bill.setItem(item);
 
         Bill savedBill = billRepository.save(bill);
 
-        eventPublisher.publishEvent(new NotificationEvent("New Bill Created: " + bill.getTitle(), userEmail));
+        userRepository.findByRole(com.sfas.sfas_backend.domain.enums.Role.FINANCE_OFFICER).forEach(officer -> {
+            eventPublisher.publishEvent(new NotificationEvent("New Bill Created: " + bill.getTitle(), officer.getEmail(), com.sfas.sfas_backend.domain.enums.NotificationType.BILL, savedBill.getId()));
+        });
 
         return billMapper.toResponse(savedBill);
     }
@@ -83,7 +92,7 @@ public class BillServiceImpl implements BillService {
         bill.setReviewedBy(reviewer);
         Bill updatedBill = billRepository.save(bill);
 
-        eventPublisher.publishEvent(new NotificationEvent("Bill Status Updated to " + request.status() + " for: " + bill.getTitle(), bill.getCreatedBy().getEmail()));
+        eventPublisher.publishEvent(new NotificationEvent("Bill Status Updated to " + request.status() + " for: " + bill.getTitle(), bill.getCreatedBy().getEmail(), com.sfas.sfas_backend.domain.enums.NotificationType.BILL, updatedBill.getId()));
 
         return billMapper.toResponse(updatedBill);
     }

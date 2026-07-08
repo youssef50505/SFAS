@@ -4,6 +4,7 @@ import { Observable, tap, timer, switchMap, catchError, of, EMPTY } from 'rxjs';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { environment } from '../../../environments/environment';
 import { AuthStore } from '../stores/auth.store';
+import { Notification } from '../models/notification.model';
 
 @Injectable({
   providedIn: 'root'
@@ -13,7 +14,7 @@ export class NotificationService {
   private authStore = inject(AuthStore);
   private baseUrl = environment.apiUrl + '/api/v1/notifications';
 
-  private notificationsSignal = signal<string[]>([]);
+  private notificationsSignal = signal<Notification[]>([]);
   public readonly notifications = computed(() => this.notificationsSignal());
   public readonly unreadCount = computed(() => this.notificationsSignal().length);
 
@@ -30,14 +31,22 @@ export class NotificationService {
       .subscribe();
   }
 
-  fetchNotifications(): Observable<string[]> {
-    return this.http.get<string[]>(this.baseUrl).pipe(
+  fetchNotifications(): Observable<Notification[]> {
+    return this.http.get<Notification[]>(this.baseUrl).pipe(
       tap(data => this.notificationsSignal.set(data)),
       catchError(() => of([]))
     );
   }
 
+  dismissNotification(id: string): void {
+    this.http.delete(`${this.baseUrl}/${id}`).subscribe(() => {
+      this.notificationsSignal.update(alerts => alerts.filter(a => a.id !== id));
+    });
+  }
+
   clearNotifications(): void {
-    this.notificationsSignal.set([]);
+    this.http.delete(this.baseUrl).subscribe(() => {
+      this.notificationsSignal.set([]);
+    });
   }
 }

@@ -256,6 +256,12 @@
 .comments-textarea {
   resize: vertical;
   min-height: 100px;
+  transition: border-color 0.2s;
+}
+
+.invalid-textarea {
+  border-color: var(--accent-danger) !important;
+  background-color: rgba(200, 16, 46, 0.02) !important;
 }
 
 .action-buttons-vertical {
@@ -279,21 +285,21 @@
 }
 
 .btn-review-approve, .btn-review-notify {
-  background: var(--accent-primary);
+  background: rgb(1, 169, 1);
   color: white;
 }
 
 .btn-review-approve:hover, .btn-review-notify:hover {
-  background: var(--accent-primary-hover);
+  background: rgb(2, 201, 2)
 }
 
 .btn-review-pending {
-  background: var(--accent-warning);
+  background: rgb(244, 159, 1);
   color: white;
 }
 
 .btn-review-pending:hover {
-  background: var(--accent-warning-hover); /* Darker warning */
+  background: orange; /* Darker warning */
 }
 
 .btn-review-reject {

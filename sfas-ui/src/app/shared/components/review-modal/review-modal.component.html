@@ -52,7 +52,15 @@
 
         <section class="detail-section">
           <h3>SUPPORTING DOCUMENTS</h3>
-          @if (config().documentName) {
+          @if (config().images && config().images!.length > 0) {
+            <div class="documents-gallery">
+              @for (img of config().images; track $index) {
+                <div class="doc-image-card" style="margin-bottom: 15px; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 10px; background: white;">
+                  <img [src]="img" alt="Supporting Document" style="max-width: 100%; height: auto; border-radius: 4px; display: block;">
+                </div>
+              }
+            </div>
+          } @else if (config().documentName) {
             <div class="document-card">
               <div class="doc-info">
                 <div class="doc-icon">
@@ -89,7 +97,14 @@
                     formControlName="comments" 
                     placeholder="Add specific notes for the requestor or the next approval stage..."
                     rows="4"
+                    [class.invalid-textarea]="showRejectError()"
+                    (input)="showRejectError.set(false)"
                   ></textarea>
+                  @if (showRejectError()) {
+                    <div class="error-message" style="color: var(--accent-danger); font-size: 0.875rem; margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                      <i class="ri-error-warning-line"></i> A comment is required when rejecting a request.
+                    </div>
+                  }
                 </div>
                 
                 <div class="action-buttons-vertical">

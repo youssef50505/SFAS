@@ -10,10 +10,12 @@ public record BillResponse(
         UUID id,
         String title,
         VendorResponse vendor,
+        ItemResponse item,
         BigDecimal amount,
 
         LocalDateTime date,
         String imagePath,
+        String imageBase64,
         String description,
         BillStatus status,
         UserResponse createdBy,

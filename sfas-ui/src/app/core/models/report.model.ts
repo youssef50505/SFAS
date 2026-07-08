@@ -8,6 +8,8 @@ export interface Report {
   description: string;
   typeOfReport: ReportType;
   createdBy?: User;
+  recipientEmail?: string;
+  parentReportId?: string;
   createdAt?: string;
   updatedAt?: string;
 }

@@ -39,7 +39,9 @@ public class RequestFundServiceImpl implements RequestFundService {
 
         RequestFund savedFundRequest = requestFundRepository.save(fundRequest);
 
-        eventPublisher.publishEvent(new NotificationEvent("New Fund Request Created: " + fundRequest.getTitle(), userEmail));
+        userRepository.findByRole(com.sfas.sfas_backend.domain.enums.Role.FINANCE_OFFICER).forEach(officer -> {
+            eventPublisher.publishEvent(new NotificationEvent("New Fund Request Created: " + fundRequest.getTitle(), officer.getEmail(), com.sfas.sfas_backend.domain.enums.NotificationType.FUND, savedFundRequest.getId()));
+        });
 
         return requestFundMapper.toResponse(savedFundRequest);
     }
@@ -68,7 +70,7 @@ public class RequestFundServiceImpl implements RequestFundService {
 
         eventPublisher.publishEvent(new NotificationEvent(
                 "Fund Request Status Updated to " + request.status() + " for: " + fundRequest.getTitle(),
-                fundRequest.getCreatedBy().getEmail()));
+                fundRequest.getCreatedBy().getEmail(), com.sfas.sfas_backend.domain.enums.NotificationType.FUND, updatedFund.getId()));
 
         return requestFundMapper.toResponse(updatedFund);
     }

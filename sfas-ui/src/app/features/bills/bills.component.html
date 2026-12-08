@@ -185,7 +185,7 @@
                (dragleave)="onDragLeave($event)" 
                (drop)="onDrop($event)"
                (click)="fileInput.click()">
-            <div class="icon">📁</div>
+            <div class="icon"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg></div>
             <h3>Drag & Drop files here</h3>
             <p class="hint">or <button type="button" class="browse">browse</button> from your computer</p>
             <input #fileInput type="file" accept="image/*" multiple class="visually-hidden" (change)="onFilesSelected($event)">

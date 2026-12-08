@@ -275,7 +275,7 @@ spring.jpa.show-sql=true
 spring.threads.virtual.enabled=true
 
 # JWT Configuration
-jwt.secret=***REMOVED***
+jwt.secret=${JWT_SECRET}
 ```
 
 **Files Created (3):**

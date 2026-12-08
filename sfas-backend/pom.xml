@@ -15,10 +15,15 @@
 	<description/>
 	<url/>
 	<licenses>
-		<license/>
+		<license>
+			<name>MIT License</name>
+			<url>https://opensource.org/licenses/MIT</url>
+		</license>
 	</licenses>
 	<developers>
-		<developer/>
+		<developer>
+			<name>Youssef Hassan</name>
+		</developer>
 	</developers>
 	<scm>
 		<connection/>

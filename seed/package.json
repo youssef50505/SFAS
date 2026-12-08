@@ -12,5 +12,6 @@
     "uuid": "^9.0.1",
     "faker": "^6.6.6",
     "@faker-js/faker": "^8.4.1"
-  }
+  },
+  "author": "Youssef Hassan"
 }

@@ -115,6 +115,10 @@ The backend has a single test, `SfasBackendApplicationTests`, which loads the Sp
 - **Bundle budgets.** `header.component.css`, `review-modal.component.css` and `bills.component.css` exceed Angular's 4 kB per-component style budget, which shows as build warnings.
 - **The mobile client was not exercised.** It is included as source only; the screenshots and tests above are from the portal.
 
+## Author
+
+Youssef Hassan.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).

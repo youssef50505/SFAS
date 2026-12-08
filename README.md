@@ -122,7 +122,7 @@ cd sfas-backend
 mvn -B verify
 ```
 
-4 tests pass: the context-load test and three `JwtUtil` tests (a token is valid for its own user, invalid for another user, and a tampered or malformed token is rejected instead of throwing). Before this change the single context-load test errored, because it needed a live PostgreSQL and a `JavaMailSender` bean.
+10 tests pass (`mvn -B test`, measured in this pass): the context-load test, three `JwtUtil` tests (a token is valid for its own user, invalid for another user, and a tampered or malformed token is rejected instead of throwing) and six authorization probes that post to the real endpoints over HTTP. Before this change the single context-load test errored, because it needed a live PostgreSQL and a `JavaMailSender` bean.
 
 The Flutter app has `sfas_mobile/test/models_test.dart` (Vendor parsing and the API base URL contract) and is exercised by the `mobile` CI job.
 
@@ -174,6 +174,10 @@ The `prod` profile turns SQL logging off and disables the springdoc API docs and
 - **The mobile client pins Flutter 3.44.9 in CI.** From Flutter 3.47 `package:flutter/material.dart` is deprecated in favour of `material_ui`, and that rename touches every screen in `sfas_mobile`. There is no Flutter toolchain on the machine this was prepared on, so the import migration could not be compiled or checked, and CI pins the newest stable release that still builds the app clean (Dart 3.12.2) rather than shipping an unverified rename. Moving past 3.47 is a separate change with its own verification.
 - **The mobile client was not exercised on this machine.** There is no Flutter toolchain here; the CI `mobile` job runs `flutter pub get`, `flutter analyze` and `flutter test`, and the screenshots above are from the portal.
 - **Docker images were not built here.** No Docker daemon was available; the `Dockerfile`s and `docker-compose.yml` are written for the commands in the deploy section below and were not executed.
+
+## UI conventions
+
+- No emoji in the interface, ever. Icons are inline SVG with `aria-hidden="true"`, so they scale with their container and carry no font dependency.
 
 ## Author
 

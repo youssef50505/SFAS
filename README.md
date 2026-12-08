@@ -148,7 +148,7 @@ mvn -B package
 java -jar target/sfas-backend-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod
 
 # Portal (needs Node 22; the production build is memory hungry, so cap the workers)
-cd sfas-ui
+cd ../sfas-ui
 npm ci
 NG_BUILD_MAX_WORKERS=2 npx ng build --configuration production
 # dist/sfas-ui/browser is the static bundle; serve it with any web server and

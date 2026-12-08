@@ -155,6 +155,8 @@ NG_BUILD_MAX_WORKERS=2 npx ng build --configuration production
 # proxy /api to the backend
 ```
 
+Set `CORS_ALLOWED_ORIGINS` (comma-separated, e.g. `https://sfas.example.com`) when the portal is served from a different origin than the API. In the compose setup nginx proxies `/api` on the same origin, so the browser never makes a cross-origin call.
+
 The `prod` profile turns SQL logging off and disables the springdoc API docs and Swagger UI. Graceful shutdown is on (`server.shutdown=graceful`, 20 s), so a redeploy lets in-flight requests finish.
 
 ### CI

@@ -329,8 +329,8 @@ To facilitate immediate testing and frontend validation, a temporary database se
 2. Reverting the property to `update` for standard operation.
 3. Executing a standalone Node.js script using `pg` and `bcryptjs` to inject essential test data directly into the PostgreSQL database.
 4. Created Accounts:
-   - **Admin:** `admin@school.com` / `password123`
-   - **Finance Officer:** `finance@company.com` / `password123`
+   - **Admin:** `admin@school.com` / *(SEED_PASSWORD)*
+   - **Finance Officer:** `finance@company.com` / *(SEED_PASSWORD)*
 5. The script was intentionally deleted (`del seed.js`) post-execution to maintain security and workspace cleanliness.
 
 **Frontend Zone.js Fix (Blank Screen Issue):**

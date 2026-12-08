@@ -87,7 +87,7 @@ npm install
 node seed.js
 ```
 
-The script truncates the finance tables and writes demo vendors, items, bills and users. It creates the accounts `admin@school.com` and `finance@company.com`, both with the password `password123`.
+The script truncates the finance tables and writes demo vendors, items, bills and users. It creates the accounts `admin@school.com` and `finance@company.com`, both with the password from the `SEED_PASSWORD` environment variable.
 
 ### Mobile client
 

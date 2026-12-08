@@ -31,7 +31,9 @@ async function seed() {
       const isSecondFinance = i === 1;
       const role = isFirstAdmin ? 'ADMIN' : isSecondFinance ? 'FINANCE_OFFICER' : (i % 2 === 0 ? 'ADMIN' : 'FINANCE_OFFICER');
       const email = isFirstAdmin ? 'admin@ntgclarity.com' : isSecondFinance ? 'finance@ntgclarity.com' : faker.internet.email();
-      const passwordHash = await bcrypt.hash('password123', 10);
+      const seedPassword = process.env.SEED_PASSWORD;
+      if (!seedPassword) throw new Error('SEED_PASSWORD environment variable is required');
+      const passwordHash = await bcrypt.hash(seedPassword, 10);
 
       const user = {
         id: uuidv4(),

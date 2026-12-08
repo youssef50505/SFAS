@@ -1,4 +1,11 @@
-import { Component, inject, OnInit, signal, DestroyRef } from '@angular/core';
+import {
+  Component,
+  inject,
+  OnInit,
+  signal,
+  DestroyRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ItemService } from '../../core/services/item.service';
@@ -15,9 +22,17 @@ import { CurrencyPipe } from '@angular/common';
 @Component({
   selector: 'app-items',
   standalone: true,
-  imports: [ReactiveFormsModule, PageHeaderComponent, GsapFadeDirective, TextInputComponent, EmptyStateComponent, CurrencyPipe],
+  imports: [
+    ReactiveFormsModule,
+    PageHeaderComponent,
+    GsapFadeDirective,
+    TextInputComponent,
+    EmptyStateComponent,
+    CurrencyPipe,
+  ],
   templateUrl: './items.component.html',
-  styleUrl: './items.component.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './items.component.css',
 })
 export class ItemsComponent implements OnInit {
   private itemService = inject(ItemService);
@@ -38,7 +53,7 @@ export class ItemsComponent implements OnInit {
     name: ['', [Validators.required, Validators.minLength(2)]],
     description: [''],
     price: [0, [Validators.required, Validators.min(0.01)]],
-    category: ['']
+    category: [''],
   });
 
   ngOnInit() {
@@ -47,7 +62,8 @@ export class ItemsComponent implements OnInit {
 
   loadItems() {
     this.isLoading.set(true);
-    this.itemService.getAllItems()
+    this.itemService
+      .getAllItems()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (data) => {
@@ -57,7 +73,7 @@ export class ItemsComponent implements OnInit {
         error: (err) => {
           this.toast.error('Failed to load items');
           this.isLoading.set(false);
-        }
+        },
       });
   }
 
@@ -75,7 +91,7 @@ export class ItemsComponent implements OnInit {
       name: item.name,
       description: item.description || '',
       price: item.price,
-      category: item.category || ''
+      category: item.category || '',
     });
     this.showAddModal.set(true);
   }
@@ -94,7 +110,8 @@ export class ItemsComponent implements OnInit {
     const itemData = this.itemForm.value as ItemRequest;
 
     if (this.isEditing() && this.currentItemId()) {
-      this.itemService.updateItem(this.currentItemId()!, itemData)
+      this.itemService
+        .updateItem(this.currentItemId()!, itemData)
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe({
           next: () => {
@@ -106,10 +123,11 @@ export class ItemsComponent implements OnInit {
           error: (err) => {
             this.toast.error('Failed to update item');
             this.isSubmitting.set(false);
-          }
+          },
         });
     } else {
-      this.itemService.createItem(itemData)
+      this.itemService
+        .createItem(itemData)
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe({
           next: () => {
@@ -121,7 +139,7 @@ export class ItemsComponent implements OnInit {
           error: (err) => {
             this.toast.error('Failed to add item');
             this.isSubmitting.set(false);
-          }
+          },
         });
     }
   }
@@ -131,11 +149,12 @@ export class ItemsComponent implements OnInit {
       title: 'Delete Item',
       message: 'Are you sure you want to delete this item? This action cannot be undone.',
       confirmText: 'Delete',
-      isDanger: true
+      isDanger: true,
     });
 
     if (confirmed) {
-      this.itemService.deleteItem(id)
+      this.itemService
+        .deleteItem(id)
         .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe({
           next: () => {
@@ -144,11 +163,13 @@ export class ItemsComponent implements OnInit {
           },
           error: (err) => {
             this.toast.error('Failed to delete item');
-          }
+          },
         });
     }
   }
 
   // Getters for form validation
-  get f() { return this.itemForm.controls; }
+  get f() {
+    return this.itemForm.controls;
+  }
 }

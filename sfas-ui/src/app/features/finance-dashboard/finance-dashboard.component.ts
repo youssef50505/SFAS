@@ -1,4 +1,11 @@
-import { Component, inject, OnInit, signal, DestroyRef } from '@angular/core';
+import {
+  Component,
+  inject,
+  OnInit,
+  signal,
+  DestroyRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PageHeaderComponent } from '../../shared/components/page-header/page-header.component';
 import { MetricCardComponent } from '../../shared/components/metric-card/metric-card.component';
@@ -15,7 +22,8 @@ import { FinanceDashboardStore } from './finance-dashboard.store';
   standalone: true,
   imports: [PageHeaderComponent, MetricCardComponent, GsapFadeDirective, RouterModule],
   templateUrl: './finance-dashboard.component.html',
-  styleUrl: './finance-dashboard.component.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './finance-dashboard.component.css',
 })
 export class FinanceDashboardComponent implements OnInit {
   store = inject(FinanceDashboardStore);

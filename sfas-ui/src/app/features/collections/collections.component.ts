@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, DestroyRef } from '@angular/core';
+import { Component, inject, OnInit, DestroyRef, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CurrencyPipe } from '@angular/common';
 import { AuthStore } from '../../core/stores/auth.store';
@@ -12,7 +12,8 @@ import { MetricCardComponent } from '../../shared/components/metric-card/metric-
   standalone: true,
   imports: [CurrencyPipe, PageHeaderComponent, GsapFadeDirective, MetricCardComponent],
   templateUrl: './collections.component.html',
-  styleUrl: './collections.component.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './collections.component.css',
 })
 export class CollectionsComponent implements OnInit {
   store = inject(CollectionStore);

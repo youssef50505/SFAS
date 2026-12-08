@@ -1,4 +1,4 @@
-import { Component, Input, Self, Optional } from '@angular/core';
+import { Component, Input, Self, Optional, ChangeDetectionStrategy } from '@angular/core';
 import { ControlValueAccessor, NgControl, ReactiveFormsModule, FormControl } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
@@ -7,13 +7,14 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './select-input.component.html',
-  styleUrl: './select-input.component.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './select-input.component.css',
 })
 export class SelectInputComponent implements ControlValueAccessor {
   @Input() label = '';
   @Input() id = '';
-  @Input() options: { value: string | number, label: string }[] = [];
-  
+  @Input() options: { value: string | number; label: string }[] = [];
+
   constructor(@Self() @Optional() public controlDir: NgControl) {
     if (this.controlDir) {
       this.controlDir.valueAccessor = this;

@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    name: Backend (Spring Boot)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Test and package
+        working-directory: sfas-backend
+        run: mvn -B verify
+
+  ui:
+    name: Portal (Angular)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: sfas-ui/package-lock.json
+      - name: Install
+        working-directory: sfas-ui
+        run: npm ci
+      - name: Test
+        working-directory: sfas-ui
+        run: npx ng test --watch=false
+      - name: Build
+        working-directory: sfas-ui
+        env:
+          NG_BUILD_MAX_WORKERS: '2'
+        run: npx ng build --configuration production
+
+  mobile:
+    name: Mobile (Flutter)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.5'
+          channel: stable
+          cache: true
+      - name: Install packages
+        working-directory: sfas_mobile
+        run: flutter pub get
+      - name: Analyze
+        working-directory: sfas_mobile
+        run: flutter analyze
+      - name: Test
+        working-directory: sfas_mobile
+        run: flutter test

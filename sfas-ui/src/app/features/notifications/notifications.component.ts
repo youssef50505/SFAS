@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { NotificationService } from '../../core/services/notification.service';
@@ -12,7 +12,8 @@ import { Notification } from '../../core/models/notification.model';
   standalone: true,
   imports: [PageHeaderComponent, GsapFadeDirective, EmptyStateComponent, DatePipe],
   templateUrl: './notifications.component.html',
-  styleUrl: './notifications.component.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './notifications.component.css',
 })
 export class NotificationsComponent {
   notificationService = inject(NotificationService);

@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-page-header',
@@ -16,28 +16,31 @@ import { Component, input } from '@angular/core';
       </div>
     </div>
   `,
-  styles: [`
-    .page-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 2rem;
-    }
-    .header-text h1 {
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 0.25rem;
-    }
-    .header-text p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
-    .header-actions {
-      display: flex;
-      gap: 1rem;
-    }
-  `]
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styles: [
+    `
+      .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+      }
+      .header-text h1 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.25rem;
+      }
+      .header-text p {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+      }
+      .header-actions {
+        display: flex;
+        gap: 1rem;
+      }
+    `,
+  ],
 })
 export class PageHeaderComponent {
   title = input<string>('');

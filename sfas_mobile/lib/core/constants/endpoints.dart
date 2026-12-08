@@ -1,6 +1,10 @@
 class Endpoints {
-  // Use 10.0.2.2 for Android emulator to access host localhost
-  static const String baseUrl = 'http://10.0.2.2:8080/api/v1';
+  // Set at build time: flutter run --dart-define=SFAS_API_BASE_URL=https://api.example.com/api/v1
+  // The default points at the host machine as seen from the Android emulator.
+  static const String baseUrl = String.fromEnvironment(
+    'SFAS_API_BASE_URL',
+    defaultValue: 'http://10.0.2.2:8080/api/v1',
+  );
 
   // Auth
   static const String login = '/auth/login';

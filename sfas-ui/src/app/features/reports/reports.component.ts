@@ -1,4 +1,11 @@
-import { Component, inject, OnInit, signal, DestroyRef } from '@angular/core';
+import {
+  Component,
+  inject,
+  OnInit,
+  signal,
+  DestroyRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DatePipe, CurrencyPipe, NgClass } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -14,7 +21,8 @@ import { ReportStore } from './store/report.store';
   standalone: true,
   imports: [DatePipe, NgClass, ReactiveFormsModule, PageHeaderComponent, GsapFadeDirective],
   templateUrl: './reports.component.html',
-  styleUrl: './reports.component.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './reports.component.css',
 })
 export class ReportsComponent implements OnInit {
   store = inject(ReportStore);
@@ -32,15 +40,16 @@ export class ReportsComponent implements OnInit {
     date: [new Date().toISOString().slice(0, 16), [Validators.required]],
     typeOfReport: [ReportType.IN_APP as string, [Validators.required]],
     recipientEmail: ['', [Validators.email]],
-    parentReportId: ['']
+    parentReportId: [''],
   });
 
   ngOnInit() {
     this.store.loadReports().pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
-    
-    this.reportForm.get('typeOfReport')?.valueChanges
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(type => {
+
+    this.reportForm
+      .get('typeOfReport')
+      ?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((type) => {
         const emailControl = this.reportForm.get('recipientEmail');
         if (type === 'EMAIL') {
           emailControl?.setValidators([Validators.required, Validators.email]);
@@ -55,7 +64,7 @@ export class ReportsComponent implements OnInit {
   openAddModal() {
     this.reportForm.reset({
       date: new Date().toISOString().slice(0, 16),
-      typeOfReport: ReportType.IN_APP as string
+      typeOfReport: ReportType.IN_APP as string,
     });
     this.showAddModal.set(true);
   }
@@ -83,7 +92,7 @@ export class ReportsComponent implements OnInit {
       title: `Re: ${report.title}`,
       date: new Date().toISOString().slice(0, 16),
       typeOfReport: ReportType.IN_APP as string,
-      parentReportId: report.id
+      parentReportId: report.id,
     });
     this.showAddModal.set(true);
   }
@@ -96,16 +105,19 @@ export class ReportsComponent implements OnInit {
 
     const reportData = this.reportForm.value as Partial<Report>;
 
-    this.store.createReport(reportData)
+    this.store
+      .createReport(reportData)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
           this.store.loadReports().pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
           this.closeAddModal();
-        }
+        },
       });
   }
 
   // Getters for form validation
-  get f() { return this.reportForm.controls; }
+  get f() {
+    return this.reportForm.controls;
+  }
 }

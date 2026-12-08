@@ -1,4 +1,11 @@
-import { Component, inject, signal, ViewChild, ElementRef } from '@angular/core';
+import {
+  Component,
+  inject,
+  signal,
+  ViewChild,
+  ElementRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AuthStore } from '../../core/stores/auth.store';
@@ -12,7 +19,8 @@ import { LayoutService } from '../../core/services/layout.service';
   standalone: true,
   imports: [RouterModule, FormsModule],
   templateUrl: './header.component.html',
-  styleUrl: './header.component.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './header.component.css',
 })
 export class HeaderComponent {
   protected readonly authStore = inject(AuthStore);
@@ -29,7 +37,7 @@ export class HeaderComponent {
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
 
   toggleDropdown(): void {
-    this.isDropdownOpen.update(v => !v);
+    this.isDropdownOpen.update((v) => !v);
   }
 
   openEditNameModal(): void {
@@ -50,7 +58,7 @@ export class HeaderComponent {
       next: () => {
         this.closeEditNameModal();
       },
-      error: (err) => console.error('Failed to update name', err)
+      error: (err) => console.error('Failed to update name', err),
     });
   }
 
@@ -90,16 +98,16 @@ export class HeaderComponent {
           canvas.height = height;
           const ctx = canvas.getContext('2d');
           ctx?.drawImage(img, 0, 0, width, height);
-          
+
           // Compress to JPEG with 80% quality
           const base64String = canvas.toDataURL('image/jpeg', 0.8);
-          
+
           const currentName = this.authStore.currentUser()?.name || 'User';
           this.authService.updateProfile({ name: currentName, avatar: base64String }).subscribe({
             next: () => {
               input.value = ''; // Reset file input
             },
-            error: (err) => console.error('Failed to update avatar', err)
+            error: (err) => console.error('Failed to update avatar', err),
           });
         };
         img.src = e.target.result;
@@ -121,4 +129,3 @@ export class HeaderComponent {
     this.router.navigate(['/login']);
   }
 }
-

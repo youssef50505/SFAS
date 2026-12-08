@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ConfirmationService } from './confirmation.service';
 
@@ -7,7 +7,8 @@ import { ConfirmationService } from './confirmation.service';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './confirmation-modal.component.html',
-  styleUrls: ['./confirmation-modal.component.css']
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrls: ['./confirmation-modal.component.css'],
 })
 export class ConfirmationModalComponent {
   confirmationService = inject(ConfirmationService);

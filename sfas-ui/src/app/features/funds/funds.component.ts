@@ -1,4 +1,11 @@
-import { Component, inject, signal, OnInit, DestroyRef } from '@angular/core';
+import {
+  Component,
+  inject,
+  signal,
+  OnInit,
+  DestroyRef,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DatePipe, CurrencyPipe, NgClass } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -10,16 +17,29 @@ import { PageHeaderComponent } from '../../shared/components/page-header/page-he
 import { GsapFadeDirective } from '../../shared/directives/gsap-fade.directive';
 import { ToastService } from '../../shared/components/toast/toast.service';
 import { ConfirmationService } from '../../shared/components/confirmation-modal/confirmation.service';
-import { ReviewModalComponent, ReviewModalConfig } from '../../shared/components/review-modal/review-modal.component';
+import {
+  ReviewModalComponent,
+  ReviewModalConfig,
+} from '../../shared/components/review-modal/review-modal.component';
 import { EmptyStateComponent } from '../../shared/components/empty-state/empty-state.component';
 import { FundStore } from './store/fund.store';
 
 @Component({
   selector: 'app-funds',
   standalone: true,
-  imports: [DatePipe, CurrencyPipe, NgClass, ReactiveFormsModule, PageHeaderComponent, GsapFadeDirective, ReviewModalComponent, EmptyStateComponent],
+  imports: [
+    DatePipe,
+    CurrencyPipe,
+    NgClass,
+    ReactiveFormsModule,
+    PageHeaderComponent,
+    GsapFadeDirective,
+    ReviewModalComponent,
+    EmptyStateComponent,
+  ],
   templateUrl: './funds.component.html',
-  styleUrl: './funds.component.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './funds.component.css',
 })
 export class FundsComponent implements OnInit {
   store = inject(FundStore);
@@ -36,7 +56,7 @@ export class FundsComponent implements OnInit {
     description: ['', [Validators.required, Validators.minLength(10)]],
     amountOfFund: [null as number | null, [Validators.required, Validators.min(0.01)]],
     urgencyLevel: [UrgencyLevel.LOW as string, [Validators.required]],
-    date: [new Date().toISOString().split('T')[0], [Validators.required]]
+    date: [new Date().toISOString().split('T')[0], [Validators.required]],
   });
 
   ngOnInit() {
@@ -46,7 +66,7 @@ export class FundsComponent implements OnInit {
   openAddModal() {
     this.fundForm.reset({
       urgencyLevel: UrgencyLevel.LOW as string,
-      date: new Date().toISOString().split('T')[0]
+      date: new Date().toISOString().split('T')[0],
     });
     this.showAddModal.set(true);
   }
@@ -63,13 +83,14 @@ export class FundsComponent implements OnInit {
 
     const fundData = this.fundForm.value as Partial<Fund>;
 
-    this.store.createFund(fundData)
+    this.store
+      .createFund(fundData)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
           this.store.loadFunds().pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
           this.closeAddModal();
-        }
+        },
       });
   }
 
@@ -78,7 +99,7 @@ export class FundsComponent implements OnInit {
   getReviewConfig(): ReviewModalConfig | null {
     const fund = this.selectedFundForReview();
     if (!fund) return null;
-    
+
     return {
       type: 'fund',
       id: fund.id.substring(0, 8).toUpperCase(),
@@ -87,14 +108,20 @@ export class FundsComponent implements OnInit {
       grossAmount: fund.amountOfFund,
       details: [
         { label: 'Requestor', value: fund.createdBy?.name || 'Unknown' },
-        { label: 'Role', value: fund.createdBy?.role === Role.FINANCE_OFFICER ? 'Finance Officer' : (fund.createdBy?.role || 'User') },
-        { label: 'Urgency', value: fund.urgencyLevel }
+        {
+          label: 'Role',
+          value:
+            fund.createdBy?.role === Role.FINANCE_OFFICER
+              ? 'Finance Officer'
+              : fund.createdBy?.role || 'User',
+        },
+        { label: 'Urgency', value: fund.urgencyLevel },
       ],
       description: fund.description,
       documentName: fund.imagePath,
       status: fund.status,
       comments: fund.reviewComments,
-      isReadOnly: fund.status !== DocumentStatus.PENDING || !this.authStore.isFinanceOfficer()
+      isReadOnly: fund.status !== DocumentStatus.PENDING || !this.authStore.isFinanceOfficer(),
     };
   }
 
@@ -110,29 +137,38 @@ export class FundsComponent implements OnInit {
     const fund = this.selectedFundForReview();
     if (!fund) return;
 
-    const actionText = status === DocumentStatus.APPROVED ? 'approve' : (status === DocumentStatus.REJECTED ? 'reject' : 'mark pending');
+    const actionText =
+      status === DocumentStatus.APPROVED
+        ? 'approve'
+        : status === DocumentStatus.REJECTED
+          ? 'reject'
+          : 'mark pending';
 
-    this.confirmationService.confirm({
-      title: `${status === DocumentStatus.APPROVED ? 'Approve' : (status === DocumentStatus.REJECTED ? 'Reject' : 'Pending')} Fund Request`,
-      message: `Are you sure you want to ${actionText} the fund request "${fund.title}" for EGP ${fund.amountOfFund}?`,
-      confirmText: `Yes, ${actionText}`,
-      cancelText: 'Cancel',
-      isDanger: status === 'REJECTED'
-    }).then(confirmed => {
-      if (confirmed) {
-        this.store.updateFundStatus(fund.id, status, comments)
-          .pipe(takeUntilDestroyed(this.destroyRef))
-          .subscribe({
-            next: () => {
-              this.store.loadFunds().pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
-              this.closeReviewModal();
-            }
-          });
-      }
-    });
+    this.confirmationService
+      .confirm({
+        title: `${status === DocumentStatus.APPROVED ? 'Approve' : status === DocumentStatus.REJECTED ? 'Reject' : 'Pending'} Fund Request`,
+        message: `Are you sure you want to ${actionText} the fund request "${fund.title}" for EGP ${fund.amountOfFund}?`,
+        confirmText: `Yes, ${actionText}`,
+        cancelText: 'Cancel',
+        isDanger: status === 'REJECTED',
+      })
+      .then((confirmed) => {
+        if (confirmed) {
+          this.store
+            .updateFundStatus(fund.id, status, comments)
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe({
+              next: () => {
+                this.store.loadFunds().pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
+                this.closeReviewModal();
+              },
+            });
+        }
+      });
   }
 
-
   // Getters for form validation
-  get f() { return this.fundForm.controls; }
+  get f() {
+    return this.fundForm.controls;
+  }
 }

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ToastService } from './toast.service';
 
@@ -7,7 +7,8 @@ import { ToastService } from './toast.service';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './toast.component.html',
-  styleUrls: ['./toast.component.css']
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrls: ['./toast.component.css'],
 })
 export class ToastComponent {
   toastService = inject(ToastService);

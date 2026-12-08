@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -6,7 +6,8 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './empty-state.component.html',
-  styleUrls: ['./empty-state.component.css']
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrls: ['./empty-state.component.css'],
 })
 export class EmptyStateComponent {
   title = input<string>('Inbox Completely Processed');

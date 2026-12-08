@@ -1,6 +1,16 @@
-import { ApplicationConfig, provideZoneChangeDetection, DEFAULT_CURRENCY_CODE } from '@angular/core';
-import { provideRouter, withComponentInputBinding, withViewTransitions, withPreloading, PreloadAllModules } from '@angular/router';
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import {
+  ApplicationConfig,
+  provideZoneChangeDetection,
+  DEFAULT_CURRENCY_CODE,
+} from '@angular/core';
+import {
+  provideRouter,
+  withComponentInputBinding,
+  withViewTransitions,
+  withPreloading,
+  PreloadAllModules,
+} from '@angular/router';
+import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
@@ -8,15 +18,15 @@ import { errorInterceptor } from './core/interceptors/error.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideZoneChangeDetection({ eventCoalescing: true }), 
+    provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(
-      routes, 
+      routes,
       withComponentInputBinding(),
       withViewTransitions(),
-      withPreloading(PreloadAllModules)
+      withPreloading(PreloadAllModules),
     ),
-    provideHttpClient(withInterceptors([authInterceptor, errorInterceptor])),
+    provideHttpClient(withXhr(), withInterceptors([authInterceptor, errorInterceptor])),
     provideAnimationsAsync(),
-    { provide: DEFAULT_CURRENCY_CODE, useValue: 'EGP' }
-  ]
+    { provide: DEFAULT_CURRENCY_CODE, useValue: 'EGP' },
+  ],
 };

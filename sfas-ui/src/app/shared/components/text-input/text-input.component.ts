@@ -1,4 +1,12 @@
-import { Component, Input, Output, EventEmitter, Self, Optional } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  Self,
+  Optional,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { ControlValueAccessor, NgControl, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
@@ -7,7 +15,8 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './text-input.component.html',
-  styleUrl: './text-input.component.css'
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './text-input.component.css',
 })
 export class TextInputComponent implements ControlValueAccessor {
   @Input() label = '';
@@ -17,7 +26,7 @@ export class TextInputComponent implements ControlValueAccessor {
   @Input() icon = '';
   @Input() actionIcon = '';
   @Output() action = new EventEmitter<void>();
-  
+
   constructor(@Self() @Optional() public controlDir: NgControl) {
     if (this.controlDir) {
       this.controlDir.valueAccessor = this;

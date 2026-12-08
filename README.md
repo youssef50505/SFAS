@@ -169,6 +169,7 @@ The `prod` profile turns SQL logging off and disables the springdoc API docs and
 - **No migrations.** Schema changes come from `spring.jpa.hibernate.ddl-auto=update`.
 - **Email is not configured.** `spring.mail.*` holds placeholder values, so notification emails will fail until a real mailbox is set in.
 - **Backend test coverage is thin.** Only the context-load test exists; services, controllers and mappers have no unit tests.
+- **Collections metrics are readable by both roles in the API.** `CollectionController` allows `ADMIN` and `FINANCE_OFFICER` on `GET /api/v1/collections/metrics`, while the portal shows the collections page to `ADMIN` only. Deliberate for now: a finance officer reading collection totals is plausible business behaviour, and the role check does exist. Tightening it is a product decision, not a bug fix.
 - **Bundle budgets.** `header.component.css`, `review-modal.component.css` and `bills.component.css` exceed Angular's 4 kB per-component style budget, which shows as build warnings.
 - **The mobile client was not exercised on this machine.** There is no Flutter toolchain here; the CI `mobile` job runs `flutter pub get`, `flutter analyze` and `flutter test`, and the screenshots above are from the portal.
 - **Docker images were not built here.** No Docker daemon was available; the `Dockerfile`s and `docker-compose.yml` are written for the commands in the deploy section below and were not executed.
